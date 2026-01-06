@@ -1,7 +1,7 @@
 INSTRUCCIONES PARA EJECUTAR LA APP LOCALMENTE
 
 1. Clonar el repositorio desde GitHub
-   git clone https://github.com/TU-USUARIO/testpokeapi.git
+   git clone https://github.com/JhordanPacheco100/testpokeapi
 
 2. Entrar al directorio del proyecto
    cd testpokeapi
