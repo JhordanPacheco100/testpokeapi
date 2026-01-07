@@ -36,13 +36,23 @@ const Home = () => {
   const showNoResults =
     !loading && search.trim().length > 0 && list.length === 0
 
+    //se creo una copia del arreglo para evitar problemas con redux
+  const ordenarray = [...list].sort(function (a, b) {
+    if (a.name > b.name) {
+      return 1
+    }
+    if (a.name < b.name) {
+      return -1
+    }
+    return 0
+  })
+
+
   return (
     <>
-      {/*Buscador */}
       <SearchBar onSearch={value => setSearch(value)} />
 
       <div className="container mt-4">
-        {/*Loader */}
         {loading && (
           <div className="text-center py-5">
             <div className="spinner-border text-danger" role="status" />
@@ -57,10 +67,9 @@ const Home = () => {
           </div>
         )}
 
-        {/*Cards */}
-        {!loading && list.length > 0 && (
+        {!loading && ordenarray.length > 0 && (
           <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
-            {list.map(pokemon => (
+            {ordenarray.map(pokemon => (
               <PokemonCard
                 key={pokemon.name}
                 name={pokemon.name}
@@ -71,7 +80,6 @@ const Home = () => {
         )}
       </div>
 
-      {/*Paginación (solo cuando no hay búsqueda)*/}
       {search.trim().length === 0 && total > 0 && (
         <Pagination
           page={page}
